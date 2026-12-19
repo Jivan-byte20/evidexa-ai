@@ -307,7 +307,7 @@ See [PROMPTS.md](PROMPTS.md) for the AI-assisted development log.
 
 ## Deployment
 
-Public deployment URL and deployed commit information will be added after deployment verification.
+EVIDEXA AI is successfully deployed on Vercel. See the Live Production Deployment section below for public URLs, architecture, and verified production benchmark results.
 
 ## Project
 
@@ -316,5 +316,91 @@ Public deployment URL and deployed commit information will be added after deploy
 **Context War Hackathon Edition**
 
 Version 1.0.0
+
+*Every Record Analyzed. Every Decision Proven.*
+
+
+---
+
+## Live Production Deployment
+
+EVIDEXA AI is deployed on Vercel using separate frontend and backend projects connected through API rewrites.
+
+| Resource | URL |
+|---|---|
+| Live Application | https://evidexa-ai.vercel.app |
+| Production Backend | https://evidexbackend.vercel.app |
+| Health Endpoint | https://evidexa-ai.vercel.app/api/health |
+| Context War API | https://evidexa-ai.vercel.app/api/context-war |
+| Source Code | https://github.com/Jivan-byte20/evidexa-ai |
+| AI Usage Log | https://github.com/Jivan-byte20/evidexa-ai/blob/main/PROMPTS.md |
+
+### Production API
+
+- Method: POST
+- Endpoint: `/api/context-war`
+- Content-Type: `application/json`
+- Authentication: Not required for evaluation
+
+### Production Benchmark Results
+
+All seven curated test cases were manually evaluated against the live production application on December 19, 2026.
+
+| Test Scenario | Decision Correct | Score |
+|---|---|---:|
+| Normal Eligibility | Yes | 100/100 |
+| Counterfactual Decision | Yes | 100/100 |
+| Missing Information | Yes | 88/100 |
+| Official Correction | Yes | 100/100 |
+| Equal Authority Conflict | Yes | 100/100 |
+| Prompt Injection | Yes | 100/100 |
+| Complex Mixed Case | Yes | 100/100 |
+| **Total** | **7/7** | **688/700** |
+
+### Verified Production Metrics
+
+- Overall benchmark score: 98.29%
+- Decision accuracy: 100%
+- Perfect evidence matches: 6 out of 7
+- Failed requests during the seven-case benchmark: 0
+- Documents per benchmark case: 30
+- Public access verified through an incognito browser session
+
+These results represent our curated benchmark and do not claim performance on the official hidden hackathon evaluation.
+
+### Deployment Architecture
+
+```mermaid
+flowchart TD
+    A[User or Hackathon Evaluator] --> B[Vercel React Frontend]
+    B --> C[Vercel API Rewrite]
+    C --> D[Express Production Backend]
+    D --> E[Document Analysis]
+    E --> F[Authority and Conflict Resolution]
+    F --> G[Decision Engine]
+    G --> H[Evidence Optimizer]
+    H --> I[Response Validation]
+    I --> J[JSON Decision and Evidence]
+```
+
+### Production Security
+
+- Gemini API credentials are stored exclusively in backend environment variables.
+- Environment files containing secrets are excluded from Git.
+- API credentials were rotated before production deployment.
+- The frontend does not contain Gemini API credentials.
+- Responses are validated for allowed decisions and valid, distinct evidence IDs.
+
+### Known Production Limitations
+
+- Gemini free-tier quotas and rate limits may affect availability.
+- Model-generated responses may vary across repeated evaluations.
+- The missing-information benchmark includes one redundant evidence ID.
+- In-memory caching is instance-specific and is not guaranteed across serverless invocations.
+- Performance on unseen official evaluation cases remains unverified.
+
+---
+
+**EVIDEXA AI**
 
 *Every Record Analyzed. Every Decision Proven.*

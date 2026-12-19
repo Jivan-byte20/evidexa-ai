@@ -398,3 +398,103 @@ The final recorded local benchmark achieved 98.29/100 with seven correct decisio
 EVIDEXA AI
 
 Every Record Analyzed. Every Decision Proven.
+
+
+---
+
+## Production Deployment and Validation
+
+Date: December 19, 2026
+
+The following entries summarize the AI-assisted deployment and validation workflow. They are reconstructed summaries rather than verbatim conversation transcripts.
+
+### Deployment Planning
+
+Prompt objective:
+
+Deploy the complete EVIDEXA AI application with secure backend configuration, reliable API connectivity, and publicly accessible production endpoints.
+
+Implementation:
+
+- Selected Vercel Hobby hosting.
+- Deployed the Express backend independently.
+- Configured backend environment variables.
+- Deployed the React and Vite frontend independently.
+- Configured API rewrites through frontend/vercel.json.
+
+### Security Improvement
+
+Prompt objective:
+
+Secure the Gemini API credentials before making the application publicly accessible.
+
+Implementation:
+
+- Generated a replacement API key.
+- Updated the local backend environment.
+- Restarted and tested the backend.
+- Verified the replacement key before revoking the old key.
+- Configured the production key exclusively in backend environment variables.
+
+### Deployment Debugging
+
+An initial API request failed with an unexpected connection closure.
+
+The debugging process included:
+
+- Checking backend health independently.
+- Creating a fresh test payload.
+- Verifying Gemini integration with the replacement credentials.
+- Confirming successful decision and evidence generation.
+
+### Production Testing
+
+Prompt objective:
+
+Validate the complete frontend-to-backend AI pipeline against all seven curated benchmark scenarios.
+
+Results:
+
+| Scenario | Score |
+|---|---:|
+| Normal Eligibility | 100 |
+| Counterfactual Decision | 100 |
+| Missing Information | 88 |
+| Official Correction | 100 |
+| Equal Authority Conflict | 100 |
+| Prompt Injection | 100 |
+| Complex Mixed Case | 100 |
+| Total | 688/700 |
+
+Production benchmark score: 98.29%
+
+Decision accuracy: 100%
+
+Perfect evidence matches: 6/7
+
+Failed benchmark requests: 0
+
+### Observed Limitation
+
+The missing-information scenario returned one redundant evidence ID despite generating the correct decision.
+
+This limitation was retained and documented rather than presenting an artificially perfect benchmark.
+
+### Human Contribution
+
+- Executed deployment and configuration steps.
+- Managed GitHub and Vercel accounts.
+- Configured and rotated API credentials.
+- Executed production tests manually.
+- Verified public access through an incognito browser.
+- Reviewed generated decisions and evidence.
+- Approved implementation and deployment decisions.
+
+### Final Production Resources
+
+- Live application: https://evidexa-ai.vercel.app
+- Backend: https://evidexbackend.vercel.app
+- Repository: https://github.com/Jivan-byte20/evidexa-ai
+
+All reported benchmark results are based on our curated test dataset and are not official hackathon evaluation scores.
+
